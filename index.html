@@ -49,7 +49,7 @@
     <main id="main">
       <section id="library-view">
         <div class="page-heading">
-          <div><h1>Games</h1><p id="search-status" role="status" aria-live="polite">36 games</p></div>
+          <div><h1>Games</h1><p id="search-status" role="status" aria-live="polite">37 games</p></div>
           <div role="search"><label class="search"><input type="search" id="game-search" aria-label="Search games" placeholder="Search games" autocomplete="off" aria-controls="game-grid"><button type="button" class="text-button" id="clear-search" aria-label="Clear search" hidden>Clear</button></label></div>
         </div>
         <p id="launch-status" class="save-note" role="status" aria-live="polite" hidden></p>
@@ -201,6 +201,10 @@
           <article class="game-card">
             <div class="game-art" style="--card-bg:#07334c;height:auto;aspect-ratio:1"><img src="./assets/krillion.jpg" alt="Krillion Unlimited" width="1200" height="630" style="display:block;width:100%;height:100%;object-fit:contain" loading="lazy"></div>
             <div class="game-content"><div class="game-title"><h2>Krillion</h2><span class="category">Trivia</span></div><p>Give uncommon answers to dive deeper. Includes publisher ads.</p><button class="play-button" data-game="krillion" aria-label="Play Krillion">Play</button></div>
+          </article>
+          <article class="game-card">
+            <div class="game-art" style="--card-bg:#17243a;height:auto;aspect-ratio:1"><img src="./assets/nitro-car.jpg" alt="Nitro Car car soccer" width="1200" height="630" style="display:block;width:100%;height:100%;object-fit:contain" loading="lazy"></div>
+            <div class="game-content"><div class="game-title"><h2>Nitro Car</h2><span class="category">Sports</span></div><p>Boost, jump, and score in car soccer.</p><button class="play-button" data-game="nitro-car" aria-label="Play Nitro Car">Play</button></div>
           </article>
         </div>
         <p class="empty-state" id="search-empty" hidden>No games found. Try another name or clear your search.</p>
@@ -398,6 +402,7 @@
       , 'minecraft-1-8':{title:"Minecraft 1.8",src:"https://bkrztpisrgtrux06ao4p.github.io/1.8.html"}
       , 'get-yoked':{title:'Get Yoked',src:'https://unblockedgames88.gitlab.io/g2/getyoked/'}
       , 'krillion':{title:'Krillion',src:'https://playdaily.org/krillion'}
+      , 'nitro-car':{title:'Nitro Car',src:'https://nitro.car/'}
     };
 
     // Retire the old browsing worker without touching game saves.
