@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <title>Ironclad Games player</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <style>html,body{width:100%;height:100%;margin:0;background:#000;color:#ddd;overflow:hidden;font:14px system-ui}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}#player-status{padding:24px;line-height:1.5}</style>
+</head>
+<body>
+  <p id="player-status" role="status">Loading game…</p>
+  <script type="module">
+    import {catalog} from './src/catalog.js';
+    const status=document.getElementById('player-status');
+    try{
+      const id=new URLSearchParams(location.search).get('game'),game=catalog.find(entry=>entry.id===id);
+      if(!game)throw Error('Game not found. Return to the library and choose a game.');
+      const src=new URL(game.frameUrl,document.baseURI);
+      if(!['https:','http:'].includes(src.protocol))throw Error('This game URL is unavailable.');
+      document.title=game.title+' | Ironclad Games';
+      const frame=document.createElement('iframe');frame.title=game.title;
+      frame.allow='fullscreen; autoplay; gamepad';frame.allowFullscreen=true;
+      frame.sandbox='allow-scripts allow-same-origin allow-forms allow-pointer-lock';frame.referrerPolicy='strict-origin';
+      frame.addEventListener('load',()=>frame.focus());frame.src=src.href;document.body.replaceChildren(frame);
+    }catch(error){status.textContent=error.message;}
+  </script>
+</body>
+</html>
